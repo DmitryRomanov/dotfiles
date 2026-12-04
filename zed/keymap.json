@@ -13,6 +13,8 @@
       "space /": "pane::DeploySearch",
       "space ,": "tab_switcher::Toggle",
       "space w d": "pane::CloseActiveItem",
+      "space w m": "workspace::ToggleZoom",
+      "shift-escape": null,
       "space o e": "project_panel::Toggle",
       "space o i": "agent::ToggleFocus",
       "space g g": "git_panel::Toggle",
@@ -44,6 +46,7 @@
       "space /": null,
       "space ,": null,
       "space w d": null,
+      "space w m": null,
       "space o e": null,
       "space o i": null,
       "space g g": null,
@@ -55,12 +58,25 @@
     },
   },
   {
+    "context": "VimControl && !menu",
+    "bindings": {
+      "space w m": "workspace::ToggleZoom",
+    },
+  },
+  {
+    "context": "!Editor && !Terminal",
+    "bindings": {
+      "space w m": "workspace::ToggleZoom",
+    },
+  },
+  {
     // normal mode — основной блок, аналог nvim remap.lua
     "context": "Editor && vim_mode == normal && !menu",
     "bindings": {
       // --- окна / сплиты ---
       "ctrl-w v": "pane::SplitRight",
       "ctrl-w s": "pane::SplitUp",
+      "space w m": "workspace::ToggleZoom",
       "ctrl-h": "workspace::ActivatePaneLeft",
       "ctrl-j": "workspace::ActivatePaneDown",
       "ctrl-k": "workspace::ActivatePaneUp",
@@ -120,6 +136,7 @@
       // Tab / Shift-Tab — indent / outdent выделения
       "tab": "vim::Indent",
       "shift-tab": "vim::Outdent",
+      "space w m": "workspace::ToggleZoom",
 
       // перемещение выделенных строк
       "alt-j": "editor::MoveLineDown",
@@ -189,5 +206,10 @@
     "unbind": {
       "ctrl-\\": "pane::SplitRight"
     }
+  },
+  {
+    "bindings": {
+      "shift-escape": null,
+    },
   },
 ]
